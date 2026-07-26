@@ -1,0 +1,34 @@
+name: XAUUSD Bot 
+
+# Bu fayl GitHub-a deyir: "xauusd_bot.py-i hefte ici (Bazar ertesi-Cume)
+# her 15 deqiqede bir avtomatik ise sal". Heftesonu (Senbe-Bazar) islemir,
+# cunki qizil bazari o vaxt baglidir - bosuna deqiqe serf etmirik.
+# Repository Public oldugu ucun deqiqe limiti yoxdur.
+
+on:
+  schedule:
+    - cron: '*/15 * * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu cek
+        uses: actions/checkout@v4
+
+      - name: Python qurasdir
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Kitabxananı qurasdir
+        run: pip install requests
+
+      - name: Botu ise sal
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NEWSAPI_KEY: ${{ secrets.NEWSAPI_KEY }}
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+        run: python xauusd_bot.py
