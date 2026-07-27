@@ -6,6 +6,8 @@ name: XAUUSD Bot
 # Repository Public oldugu ucun deqiqe limiti yoxdur.
 
 on:
+  repository_dispatch:
+    types: [cron_trigger]
   schedule:
     - cron: '*/15 * * * 1-5'
   workflow_dispatch:
